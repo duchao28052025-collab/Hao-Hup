@@ -1,0 +1,118 @@
+local TweenService = game:GetService("TweenService")
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+
+-- Tạo ScreenGui cho animation
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "IntroGUI"
+screenGui.Parent = PlayerGui
+
+local label = Instance.new("TextLabel")
+label.Size = UDim2.new(0, 400, 0, 100)
+label.Position = UDim2.new(0.5, -200, 0.4, 0)
+label.BackgroundTransparency = 1
+label.Text = ""
+label.Font = Enum.Font.SourceSansBold
+label.TextSize = 50
+label.TextColor3 = Color3.fromRGB(255, 255, 255)
+label.TextXAlignment = Enum.TextXAlignment.Left
+label.Parent = screenGui
+
+-- Function animation
+local function animateText(text, preText, delay)
+    local fullText = preText
+    label.Text = fullText
+    for i = 1, #text do
+        fullText = fullText .. text:sub(i,i)
+        label.Text = fullText
+        wait(delay)
+    end
+end
+
+-- Chạy animation
+animateText("///", "", 0.2)
+wait(0.3)
+animateText("Haodepzai", label.Text, 0.1)
+wait(2)
+
+-- Tween biến mất
+local tween = TweenService:Create(label, TweenInfo.new(0.5), {TextTransparency = 1})
+tween:Play()
+tween.Completed:Wait()
+
+-- Xóa animation GUI
+screenGui:Destroy()
+
+-- ----------------------------
+-- Menu OrionLib bắt đầu
+-- ----------------------------
+local OrionLib = loadstring(game:HttpGet(('https://raw.githubusercontent.com/duchao28052025-collab/-p-trai/refs/heads/main/Hi')))()
+
+local Window = OrionLib:MakeWindow({Name = "Haohup", HidePremium = false, SaveConfig = true, ConfigFolder = "dxl_bf"})
+
+local Tab = Window:MakeTab({
+	Name = "Skill by hao",
+	Icon = "rbxassetid://4483345998",
+	PremiumOnly = false
+})
+
+local Tab2 = Window:MakeTab({
+	Name = "Fix Lag by hao",
+	Icon = "rbxassetid://4483345998",
+	PremiumOnly = false
+})
+
+local Tab3 = Window:MakeTab({
+	Name = "Nhân vật by hao",
+	Icon = "rbxassetid://4483345998",
+	PremiumOnly = false
+})
+
+Tab:AddButton({
+	Name = "insant lethal dash haodz",
+	Callback = function()
+        repeat wait(0) until game:IsLoaded()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Cyborg883/InstantLethal/refs/heads/main/Protected_5983112998592296.lua"))()
+  end
+})
+ 
+Tab:AddButton({
+	Name = "Kiba",
+	Callback = function()
+        repeat wait(0) until game:IsLoaded()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/MerebennieOfficial/ExoticJn/refs/heads/main/Kibav4"))()
+  end
+})
+ 
+Tab:AddButton({
+	Name = "Fake Dash by haodz",
+	Callback = function()
+        repeat wait(0) until game:IsLoaded()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Cyborg883/FakeDash/refs/heads/main/Protected_5833389828844912.lua"))()
+  end
+})
+ 
+Tab:AddButton({
+	Name = "Oreo by hao",
+	Callback = function()
+        repeat wait(0) until game:IsLoaded()
+   loadstring(game:HttpGet("https://raw.githubusercontent.com/Cyborg883/OreoTech/refs/heads/main/Protected_6856895483929371.lua"))()
+  end
+})
+ 
+Tab2:AddButton({
+	Name = "Fix Lag 1",
+	Callback = function()
+        repeat wait(0) until game:IsLoaded()
+   loadstring(game:HttpGet("https://raw.githubusercontent.com/CasperFlyModz/discord.gg-rips/main/FPSBooster.lua"))()
+  end
+})
+ 
+Tab3:AddButton({
+	Name = "NV1",
+	Callback = function()
+        repeat wait(0) until game:IsLoaded()
+     loadstring(game:HttpGet("https://raw.githubusercontent.com/skibiditoiletfan2007/BaldyToSorcerer/refs/heads/main/LatestV2.lua"))()
+  end
+})
